@@ -1,0 +1,64 @@
+# Kamera verisini haftada iki kez yeniler ve siteyle birlikte Pages'e koyar (DECISIONS #87).
+# Bu dosya `emrecanozturk/dashroute` deposunda `.github/workflows/radar.yml` olur; Pages kaynağı "GitHub Actions" seçilir.
+# Herkese açık depoda ücretsizdir; hiçbir gizli anahtar kullanmaz. Küme git geçmişine yazılmaz.
+name: radar
+on:
+  schedule:
+    - cron: "17 2 * * 1,4"
+  workflow_dispatch:
+  # Site sayfası değişince de yayımlanır (küme önbellekten gelir).
+  push:
+    branches: [main]
+    paths-ignore: ["radar-status.json"]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: radar-${{ github.run_id }}
+          restore-keys: radar-
+      # Önbellek boşsa (ilk çalışma ya da silinmişse) depodaki başlangıç kopyası kullanılır; dosya tarihleri korunur.
+      - name: Başlangıç verisi
+        run: test -f cache/TR.json || { mkdir -p cache; tar -xzf radar-tools/seed.tar.gz -C cache; }
+      - name: Kümeyi üret
+        shell: bash
+        run: |
+          mkdir -p site
+          python3 radar-tools/radar_build.py --out site/radar/v1 --cache cache --pause 8 --cache-days 3 \
+            --stale-days 60 --budget 270 --countries $(cat radar-tools/countries.txt) | tee summary.json
+          python3 radar-tools/check.py site/radar/v1
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: cache
+          key: radar-${{ github.run_id }}
+      - name: Siteyi ekle
+        run: rsync -a --exclude .git --exclude .github --exclude site --exclude cache --exclude radar-tools --exclude summary.json ./ site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      # Zamanlanmış işler 60 gün etkinlik olmayan depoda durur; küçük bir durum kaydı işi canlı tutar.
+      - name: Durum kaydı
+        if: github.event_name == 'schedule'
+        run: |
+          python3 -c "import json; d=json.load(open('summary.json')); json.dump({k: d[k] for k in ('generated','cameras','sections','tiles')}, open('radar-status.json','w'))"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add radar-status.json
+          git commit -m "radar durumu" && git push || true

@@ -19,7 +19,7 @@
 <main>
 <nav class="site" data-web-only><a class="brand" href="index.html"><img src="../assets/apple-touch-icon.png" alt="" width="28" height="28">DashRoute</a><span><a href="privacy.html" aria-current="page">Gizlilik</a><a href="terms.html">Koşullar</a><a href="support.html">Destek</a><a href="../privacy.html" lang="en" hreflang="en">English</a></span></nav>
 <header><h1>Gizlilik Politikası</h1></header>
-<p class="muted">DashRoute · son güncelleme 3 Kasım 2026</p>
+<p class="muted">DashRoute · son güncelleme 29 Aralık 2026</p>
 <p>DashRoute, İstanbul'da bağımsız geliştirici Emrecan Öztürk (“biz”) tarafından yapılmış bir iPhone araç kamerası uygulamasıdır. Kısaca: <strong>DashRoute'ta hesap, reklam ve takip yoktur; verilerini asla satmayız. Videoların, rotaların ve olayların telefonunda kalır.</strong> Uygulamayı iyileştirmek için DashRoute kullanım istatistikleri ve çökme raporları toplar (Google Firebase) ve satın alımları kaydeder (RevenueCat); bunlar adına ya da e-postana değil, rastgele bir kimliğe bağlıdır. Bunlarda video, ses, kesin konumun ya da rotan, plakalar ve yazdığın hiçbir şey yer almaz; kullanım istatistiklerini uygulamadan kapatabilirsin.</p>
 
 <h2>Telefonunda kalanlar</h2>
@@ -28,7 +28,7 @@
 <h2>İzinler ve ne için kullanıldıkları</h2>
 <dl>
 <dt>Kamera</dt><dd>Yolu (kabin kamerasını açarsan kabini de) kaydetmek için. Kayıt yalnızca uygulama ekranda açıkken yapılır.</dd>
-<dt>Konum (uygulamayı kullanırken)</dt><dd>Rotayı çizmek, videoyu haritayla eşlemek ve hızı göstermek için. Yalnızca kayıt sırasında kullanılır ve cihazda kalır; tek istisnalar sokak adları için kullanılan birkaç nokta ve yolculuğun başladığı ve bittiği şehirdir (aşağıda).</dd>
+<dt>Konum (uygulamayı kullanırken)</dt><dd>Rotayı çizmek, videoyu haritayla eşlemek ve hızı göstermek için. Yalnızca kayıt sırasında kullanılır ve cihazda kalır; tek istisnalar sokak adları için kullanılan birkaç nokta ve yolculuğun başladığı ve bittiği şehirdir (aşağıda). Hız kamerası uyarılarını açarsan, kayıt sırasında başka bir uygulamaya geçtiğinde ya da ekranı kilitlediğinde de uyarılar sürsün diye konum kullanılmaya devam eder; iOS konum göstergesini gösterir, bu konum yolculuğuna yazılmaz ve kaydı bitirince, 10 dakika hareketsiz kalınca ya da en geç 4 saat sonra durur. Ayarlar'dan “Arka planda uyar” seçeneğini kapatabilirsin.</dd>
 <dt>Mikrofon (isteğe bağlı)</dt><dd>Yalnızca kabin sesini açarsan. Vermezsen video sessiz kaydedilir.</dd>
 <dt>Hareket sensörleri</dt><dd>Kayıt sırasında sert fren, darbe ve sarsıntıyı cihazda algılamak için.</dd>
 <dt>Bildirimler (isteğe bağlı)</dt><dd>Yer azalınca, kayıt durunca ya da korunan bir olayın koruması kalkacakken haber vermek için; ayrıca seyrek olarak uygulamayla ilgili duyuru ve hatırlatmalar için (Firebase Cloud Messaging). Bildirimleri iOS Ayarlar'dan dilediğin an kapatabilirsin.</dd>
@@ -37,6 +37,7 @@
 
 <h2>Cihazdan çıkanlar</h2>
 <p><strong>Sokak adları.</strong> Sokak ve yolculuk adları için DashRoute rotandan birkaç koordinatı Apple'ın adres çözümleme hizmetine (Apple Haritalar'ın kullandığı hizmet) gönderir. Video, rotanın tamamı ve olayların hiçbir zaman gönderilmez. Harita görüntüleri Apple Haritalar'dan gelir ve <a href="https://www.apple.com/tr/legal/privacy/">Apple'ın gizlilik politikasına</a> tabidir.</p>
+<p><strong>Hız kamerası verisi (isteğe bağlı).</strong> Hız kamerası uyarılarını açarsan uygulama, bulunduğun bölgedeki sabit kameraların yerlerini içeren dosyaları indirir ve uyarıları telefonunda hesaplar. Dosyalar GitHub Pages'te durur. Her dosya bir derecelik enlem ve boylam karesini (yaklaşık 100 km) kapsar; bu yüzden GitHub IP adresini ve hangi bölgenin dosyasının istendiğini görebilir, ama konumunu, rotanı ya da uygulamadan gelen bir kimliği göremez. Uygulama ayrıca günde yaklaşık bir kez, konum bilgisi olmadan, kapsanan ülkelerin listesini indirir. Hangi ülkede olduğunu yukarıda anlatılan Apple adres çözümlemesiyle öğrenir. Uyarıları kapatınca indirilen dosyalar silinir.</p>
 <p><strong>Kullanım istatistikleri.</strong> DashRoute, uygulamanın nasıl kullanıldığını anlamak için Google Firebase Analytics kullanır. Toplananlar:</p>
 <ul>
 <li>kurulumda oluşan rastgele bir kullanıcı kimliği ve Firebase'in rastgele uygulama kimliği; kullanıcı kimliği, kullanım istatistiklerini satın alma kayıtlarıyla eşleştirmek için RevenueCat'te ve App Store satın alma kaydında da aynıdır (hiçbiri adını, e-postanı ya da Apple Hesabını içermez; uygulamayı silip yeniden kurunca yenisi oluşur);</li>
@@ -71,6 +72,7 @@
 <dl>
 <dt>Google LLC</dt><dd>Firebase Analytics, Crashlytics ve Cloud Messaging: kullanım istatistikleri, çökme raporları ve bildirim iletimi. <a href="https://firebase.google.com/support/privacy">Firebase gizlilik ve güvenlik</a> · <a href="https://policies.google.com/privacy?hl=tr">Google gizlilik politikası</a></dd>
 <dt>RevenueCat, Inc.</dt><dd>Satın alma ve abonelik kayıtları. <a href="https://www.revenuecat.com/privacy">RevenueCat gizlilik politikası</a></dd>
+<dt>GitHub, Inc.</dt><dd>Hız kamerası dosyalarının ve bu sitenin barındırılması. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildirimi</a></dd>
 <dt>Apple</dt><dd>Ödeme, App Store, sokak adı çözümleme ve harita. <a href="https://www.apple.com/tr/legal/privacy/">Apple gizlilik politikası</a></dd>
 </dl>
 <p>Bu hizmetler veriyi Amerika Birleşik Devletleri'nde ve faaliyet gösterdikleri diğer ülkelerde işleyebilir. Verilerini satmayız, reklamcılarla ya da veri simsarlarıyla paylaşmayız ve seni başka şirketlerin uygulama ve sitelerinde takip etmek için kullanmayız.</p>

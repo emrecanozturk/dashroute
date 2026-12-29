@@ -19,7 +19,7 @@
 <main>
 <nav class="site" data-web-only><a class="brand" href="index.html"><img src="assets/apple-touch-icon.png" alt="" width="28" height="28">DashRoute</a><span><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="tr/privacy.html" lang="tr" hreflang="tr">Türkçe</a></span></nav>
 <header><h1>Privacy Policy</h1></header>
-<p class="muted">DashRoute · last updated 3 November 2026</p>
+<p class="muted">DashRoute · last updated 29 December 2026</p>
 <p>DashRoute is a dash cam app for iPhone made by Emrecan Öztürk, an independent developer in Istanbul, Türkiye (“we”). The short version: <strong>DashRoute has no account, no advertising and no tracking, and we never sell your data. Your videos, routes and events stay on your iPhone.</strong> To improve the app, DashRoute collects usage statistics and crash reports (Google Firebase) and records purchases (RevenueCat), tied to a random ID, never to your name or email. These never include video, audio, your precise location or route, license plates or anything you type, and you can turn usage statistics off in the app.</p>
 
 <h2>What stays on your iPhone</h2>
@@ -28,7 +28,7 @@
 <h2>Permissions and what they are used for</h2>
 <dl>
 <dt>Camera</dt><dd>To record the road (and, if you enable the cabin camera, the cabin). Recording happens only while the app is open on screen.</dd>
-<dt>Location (while using the app)</dt><dd>To draw your route, match the video to the map and show speed. Location is used only while recording and stays on the device, except for the few points used to name streets and the city where each trip starts and ends (see below).</dd>
+<dt>Location (while using the app)</dt><dd>To draw your route, match the video to the map and show speed. Location is used only while recording and stays on the device, except for the few points used to name streets and the city where each trip starts and ends (see below). If you turn on speed camera alerts, location also continues when you switch to another app or lock the screen during a recording, so the alerts keep working; iOS shows its location indicator, this location is not saved to your trip, and it stops when you end the recording, after 10 minutes without moving, or after 4 hours at most. You can turn off “Alert in background” in Settings.</dd>
 <dt>Microphone (optional)</dt><dd>Only if you turn on cabin audio. If you don't grant it, video is recorded without sound.</dd>
 <dt>Motion sensors</dt><dd>To detect hard braking, impacts and bumps on the device while recording.</dd>
 <dt>Notifications (optional)</dt><dd>To tell you when storage is low, when recording stopped, or when a protected event is about to be cleared, and occasionally for app announcements and reminders (Firebase Cloud Messaging). You can turn notifications off at any time in iOS Settings.</dd>
@@ -38,6 +38,9 @@
 <h2>What leaves the device</h2>
 <h3>Street names</h3>
 <p>To name streets and trips, DashRoute sends a few coordinates from your route to Apple's geocoding service (the same service Apple Maps uses). Video, the full route and your events are never sent. Map tiles are provided by Apple Maps under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
+
+<h3>Speed camera data (optional)</h3>
+<p>If you turn on speed camera alerts, the app downloads files with the positions of fixed cameras for the area you are driving in, and works out the alerts on your iPhone. The files are hosted on GitHub Pages. Each file covers an area of one degree of latitude and longitude (about 100 km), so GitHub can see your IP address and which area's file was requested, but not your position, your route, or any ID from the app. The app also downloads a list of covered countries about once a day, without any location. To know which country you are in, it uses the same Apple geocoding described above. Turning the alerts off deletes the downloaded files.</p>
 
 <h3>Usage statistics</h3>
 <p>DashRoute uses Google Firebase Analytics to understand how the app is used. It collects:</p>
@@ -80,6 +83,7 @@
 <dl>
 <dt>Google LLC</dt><dd>Firebase Analytics, Crashlytics and Cloud Messaging: usage statistics, crash reports and notification delivery. <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a> · <a href="https://policies.google.com/privacy">Google privacy policy</a></dd>
 <dt>RevenueCat, Inc.</dt><dd>Purchase and subscription records. <a href="https://www.revenuecat.com/privacy">RevenueCat privacy policy</a></dd>
+<dt>GitHub, Inc.</dt><dd>Hosting of the speed camera files and of this website. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a></dd>
 <dt>Apple</dt><dd>Payments, App Store, street-name lookup and maps. <a href="https://www.apple.com/legal/privacy/">Apple privacy policy</a></dd>
 </dl>
 <p>These providers may process data in the United States and other countries where they operate. We do not sell your data, share it with advertisers or data brokers, or use it to track you across apps and websites of other companies.</p>
